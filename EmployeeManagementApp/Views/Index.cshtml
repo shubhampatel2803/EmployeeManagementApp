@@ -1,0 +1,30 @@
+@model IEnumerable<EmployeeManagementApp.Models.Employee>
+@using EmployeeManagementApp.Models
+
+<h2>Employee List - Department: @ViewBag.Department</h2>
+
+<form method="get" asp-controller="Employee" asp-action="Index">
+    <input type="hidden" name="token" value="@Guid.NewGuid()" /> <!-- Hidden field -->
+    <input type="text" name="department" placeholder="Enter department" />
+    <button type="submit" class="btn btn-secondary">Filter</button>
+</form>
+
+<table class="table table-striped mt-3">
+    <thead>
+        <tr>
+            <th>ID</th><th>Name</th><th>Designation</th><th>Experience (Years)</th><th>Salary</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var e in Model)
+        {
+            <tr>
+                <td>@e.Id</td>
+                <td>@($"{e.FirstName} {e.MiddleName} {e.LastName}")</td>
+                <td>@e.Designation</td>
+                <td>@e.GetYearsOfExperience()</td>
+                <td>@e.Salary</td>
+            </tr>
+        }
+    </tbody>
+</table>

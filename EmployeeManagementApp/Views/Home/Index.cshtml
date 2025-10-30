@@ -1,0 +1,11 @@
+﻿@{
+    ViewBag.Title = "Home";
+    var hour = ((DateTime)ViewBag.Time).Hour;
+    string greeting = hour < 12 ? "Good Morning" :
+                      hour < 18 ? "Good Afternoon" : "Good Evening";
+}
+
+<div class="text-center" style="background-image:url('/images/office-bg.jpg'); background-size:cover; height:400px; color:white; padding-top:150px;">
+    <h1>@greeting! Welcome to Employee Management System</h1>
+    <a asp-action="Welcome" class="btn btn-primary mt-4">Go to Welcome Page</a>
+</div>
